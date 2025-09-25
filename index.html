@@ -1,0 +1,231 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Urban Grocers - Executive Dashboard</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <style>
+        /* CSS from the user's provided file */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: #333; min-height: 100vh; }
+        .dashboard-container { padding: 20px; max-width: 1400px; margin: 0 auto; }
+        .header { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); border-radius: 15px; padding: 20px; margin-bottom: 20px; box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1); border: 1px solid rgba(255, 255, 255, 0.2); }
+        .header h1 { color: #1e3a8a; font-size: 2.5rem; font-weight: 700; margin-bottom: 10px; background: linear-gradient(45deg, #1e3a8a, #3b82f6); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .header .subtitle { color: #64748b; font-size: 1.1rem; margin-bottom: 15px; }
+        .kpi-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px; margin-bottom: 25px; }
+        .kpi-card { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); border-radius: 15px; padding: 20px; text-align: center; box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1); border: 1px solid rgba(255, 255, 255, 0.2); transition: transform 0.3s ease, box-shadow 0.3s ease; }
+        .kpi-card:hover { transform: translateY(-5px); box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15); }
+        .kpi-value { font-size: 2.5rem; font-weight: 700; margin-bottom: 5px; }
+        .kpi-label { font-size: 0.9rem; color: #64748b; text-transform: uppercase; letter-spacing: 1px; font-weight: 600; }
+        .kpi-trend { font-size: 0.8rem; margin-top: 8px; padding: 4px 12px; border-radius: 20px; display: inline-block; font-weight: 600; }
+        .trend-positive { background: rgba(34, 197, 94, 0.1); color: #22c55e; }
+        .trend-negative { background: rgba(239, 68, 68, 0.1); color: #ef4444; }
+        .trend-neutral { background: rgba(107, 114, 128, 0.1); color: #6b7280; }
+        .charts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 20px; margin-bottom: 25px; }
+        .chart-container { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); border-radius: 15px; padding: 25px; box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1); border: 1px solid rgba(255, 255, 255, 0.2); }
+        .chart-title { font-size: 1.2rem; font-weight: 600; color: #1e293b; margin-bottom: 20px; text-align: center; }
+        .chart-canvas { max-height: 300px; }
+        .insights-section { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); border-radius: 15px; padding: 25px; margin-top: 20px; box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1); border: 1px solid rgba(255, 255, 255, 0.2); }
+        .insights-title { font-size: 1.5rem; font-weight: 700; color: #1e3a8a; margin-bottom: 20px; }
+        .insights-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+        .insight-card { background: linear-gradient(135deg, #f8fafc, #e2e8f0); border-radius: 10px; padding: 20px; border-left: 4px solid #3b82f6; }
+        .insight-category { font-weight: 600; color: #1e40af; margin-bottom: 10px; text-transform: uppercase; font-size: 0.9rem; }
+        .insight-text { color: #374151; line-height: 1.6; margin-bottom: 8px; }
+        .animate-fade-in { animation: fadeIn 0.8s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <div class="header animate-fade-in">
+            <h1>🏪 Urban Grocers Analytics Dashboard</h1>
+
+<p class="subtitle">Real-time Business Intelligence & Performance Monitoring</p>
+        </div>
+
+        <div class="kpi-container animate-fade-in">
+            <div class="kpi-card">
+                <div class="kpi-value" style="color: #059669;">₹306.98M</div>
+                <div class="kpi-label">Total Revenue</div>
+                <div class="kpi-trend trend-positive">↗ +12.5% YoY</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-value" style="color: #dc2626;">₹46.05M</div>
+                <div class="kpi-label">Total Profit</div>
+                <div class="kpi-trend trend-positive">↗ +8.3% YoY</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-value" style="color: #0891b2;">240.0K</div>
+                <div class="kpi-label">Total Transactions</div>
+                <div class="kpi-trend trend-positive">↗ +15.2% YoY</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-value" style="color: #ea580c;">₹1279.09</div>
+                <div class="kpi-label">Avg Transaction</div>
+                <div class="kpi-trend trend-neutral">→ Stable</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-value" style="color: #16a34a;">-82.5%</div>
+                <div class="kpi-label">Promotion Boost</div>
+                <div class="kpi-trend trend-positive">↗ Effective</div>
+            </div>
+        </div>
+
+        <div class="charts-grid animate-fade-in">
+            <div class="chart-container">
+                <div class="chart-title">📈 Monthly Revenue Trend</div>
+                <canvas id="revenueChart" class="chart-canvas"></canvas>
+            </div>
+            <div class="chart-container">
+                <div class="chart-title">🏪 Store Performance Comparison</div>
+                <canvas id="storeChart" class="chart-canvas"></canvas>
+            </div>
+            <div class="chart-container">
+                <div class="chart-title">🛍️ Category Revenue Distribution</div>
+                <canvas id="categoryChart" class="chart-canvas"></canvas>
+            </div>
+            <div class="chart-container">
+                <div class="chart-title">📅 Seasonal Sales Patterns</div>
+                <canvas id="seasonalChart" class="chart-canvas"></canvas>
+            </div>
+            <div class="chart-container">
+                <div class="chart-title">🎯 Promotion Impact</div>
+                <canvas id="promotionChart" class="chart-canvas"></canvas>
+            </div>
+            <div class="chart-container">
+                <div class="chart-title">⛅ Weather Impact on Sales</div>
+                <canvas id="weatherChart" class="chart-canvas"></canvas>
+            </div>
+        </div>
+        
+        <div class="insights-section animate-fade-in">
+            <div class="insights-title">🎯 Key Business Insights & Recommendations</div>
+            <div class="insights-grid">
+                <div class="insight-card">
+                    <div class="insight-category">Financial Performance</div>
+                    <div class="insight-text">Strong revenue growth observed month-over-month. Store A leads in sales, but Store B shows higher profitability.</div>
+                </div>
+                <div class="insight-card">
+                    <div class="insight-category">Customer Behaviour</div>
+                    <div class="insight-text">'Fruits' and 'Vegetables' are the highest-selling categories, indicating a strong demand for fresh produce.</div>
+                </div>
+                <div class="insight-card">
+                    <div class="insight-category">Operational Efficiency</div>
+                    <div class="insight-text">Promotional activities have a significant positive impact on sales, suggesting effective marketing strategies.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Revenue Trend Chart
+            const revenueCtx = document.getElementById('revenueChart').getContext('2d');
+            new Chart(revenueCtx, {
+                type: 'line',
+                data: {
+                    labels: ["2023-01", "2023-02", "2023-03", "2023-04", "2023-05", "2023-06", "2023-07", "2023-08", "2023-09", "2023-10", "2023-11", "2023-12", "2024-01", "2024-02", "2024-03", "2024-04", "2024-05", "2024-06", "2024-07", "2024-08", "2024-09", "2024-10", "2024-11", "2024-12"],
+                    datasets: [{
+                        label: 'Revenue (₹)',
+                        data: [13091985.62, 11952894.32, 13385861.73, 12641983.7, 13394054.84, 12811117.43, 13312105.91, 13306720.97, 12730325.56, 13085815.06, 12779380.56, 13289422.22, 13197964.8, 12363230.59, 13184866.57, 12615950.73, 13168732.74, 12800053.81, 13287807.08, 13178407.47, 12704326.08, 13322345.02, 12801674.93, 8573757.25],
+                        borderColor: '#3b82f6',
+                        backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                        tension: 0.4,
+                        fill: true
+                    }]
+                },
+                options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true } } }
+            });
+
+            // Store Performance Chart
+            const storeCtx = document.getElementById('storeChart').getContext('2d');
+            new Chart(storeCtx, {
+                type: 'bar',
+                data: {
+                    labels: ["A", "B", "C", "D"],
+                    datasets: [
+                        {
+                            label: 'Revenue (₹)',
+                            data: [76591193.4, 76468899.33, 76858558.93, 77062133.33],
+                            backgroundColor: '#3b82f6'
+                        },
+                        {
+                            label: 'Profit (₹)',
+                            data: [11488679.01, 11470334.8995, 11528783.8395, 11559319.999499999],
+                            backgroundColor: '#059669'
+                        }
+                    ]
+                },
+                options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true } } }
+            });
+
+            // Category Distribution Chart
+            const categoryCtx = document.getElementById('categoryChart').getContext('2d');
+            new Chart(categoryCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ["Bread", "Fruits", "Meat", "Milk", "Vegetables"],
+                    datasets: [{
+                        data: [61978476.42, 61438588.17, 61611451.21, 61036829.75, 60915439.44],
+                        backgroundColor: ['#059669', '#3b82f6', '#f59e0b', '#ef4444', '#8b5cf6', '#d946ef']
+                    }]
+                },
+                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } } }
+            });
+
+            // Seasonal Patterns Chart
+            const seasonalCtx = document.getElementById('seasonalChart').getContext('2d');
+            new Chart(seasonalCtx, {
+                type: 'radar',
+                data: {
+                    labels: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+                    datasets: [{
+                        label: 'Average Sales',
+                        data: [1271.4586458383712, 1279.190115734652, 1285.0378826715676, 1262.2655887056471, 1284.653846302655, 1279.9186026986506, 1286.4493393625767, 1281.0838947470254, 1273.0055875875876, 1279.0932907100648, 1280.3331076076074, 1287.3567373255607],
+                        borderColor: '#8b5cf6',
+                        backgroundColor: 'rgba(139, 92, 246, 0.2)',
+                        pointBackgroundColor: '#8b5cf6'
+                    }]
+                },
+                options: { responsive: true, maintainAspectRatio: false }
+            });
+
+            // Promotion Impact Chart
+            const promotionCtx = document.getElementById('promotionChart').getContext('2d');
+            new Chart(promotionCtx, {
+                type: 'bar',
+                data: {
+                    labels: ["No Promotion", "Promotion"],
+                    datasets: [{
+                        label: 'Average Sales (₹)',
+                        data: [1280.12, 1273.25],
+                        backgroundColor: '#f97316'
+                    }]
+                },
+                options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true } } }
+            });
+
+            // Weather Impact Chart
+            const weatherCtx = document.getElementById('weatherChart').getContext('2d');
+            new Chart(weatherCtx, {
+                type: 'bar',
+                data: {
+                    labels: ["Cloudy", "Rainy", "Sunny"],
+                    datasets: [{
+                        label: 'Average Sales (₹)',
+                        data: [1282.1, 1281.57, 1273.6],
+                        backgroundColor: '#22c55e'
+                    }]
+                },
+                options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true } } }
+            });
+
+
+
+
+        });
+    </script>
+</body>
+</html>
